@@ -1,0 +1,33 @@
+<div class="profile-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Mi Perfil</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content *ngIf="!loading">
+      <div class="email-info">
+        <strong>Email:</strong> {{ user?.email }}
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <h3>Cambiar Contraseña</h3>
+        <mat-form-field appearance="fill">
+          <mat-label>Nueva Contraseña</mat-label>
+          <input matInput formControlName="password" type="password" />
+          <mat-hint>Déjalo vacío para mantener la actual</mat-hint>
+        </mat-form-field>
+
+        <h3>Modificar Pokémon</h3>
+        <app-pokemon-selection formControlName="pokemons"></app-pokemon-selection>
+
+        <button mat-raised-button color="primary" type="submit" [disabled]="!form.valid">
+          Guardar Cambios
+        </button>
+      </form>
+    </mat-card-content>
+
+    <mat-card-content *ngIf="loading">
+      <mat-spinner diameter="40"></mat-spinner>
+    </mat-card-content>
+  </mat-card>
+</div>

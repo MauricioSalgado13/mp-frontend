@@ -1,0 +1,40 @@
+<div class="pokemon-container">
+    <div>
+        <img src="img/pokeball_icon.png" alt="Pokémon" class="header-icon"/>
+        <h2>Mis Pokémon</h2>
+    </div>
+
+  <div *ngIf="loading" class="loading">
+    <mat-spinner diameter="40"></mat-spinner>
+  </div>
+
+  <div *ngIf="!loading" class="pokemon-grid">
+    <mat-card *ngFor="let pokemon of pokemonDetails" class="pokemon-card">
+      <mat-card-header>
+        <mat-card-title>{{ pokemon.name | titlecase }}</mat-card-title>
+      </mat-card-header>
+
+      <mat-card-content>
+        <img 
+          [src]="pokemon.sprites.front_default" 
+          [alt]="pokemon.name" 
+          class="pokemon-image"
+        />
+
+        <div class="abilities">
+          <strong>Habilidades:</strong>
+          <ul>
+            <li *ngFor="let ability of pokemon.abilities">
+              {{ ability.ability.name | titlecase }}
+              <span *ngIf="ability.is_hidden" class="hidden">(oculta)</span>
+            </li>
+          </ul>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <div *ngIf="!loading && pokemonDetails.length === 0" class="no-pokemon">
+    <p>No tienes pokémon asociados a tu perfil</p>
+  </div>
+</div>

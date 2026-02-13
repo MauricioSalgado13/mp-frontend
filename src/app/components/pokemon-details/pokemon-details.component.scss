@@ -1,0 +1,125 @@
+.pokemon-container {
+  padding: 20px;
+
+  img.header-icon {
+    display: block;
+    margin: 0 auto 10px;
+    width: 48px;
+    height: auto;
+  }
+
+  h2 {
+    text-align: center;
+    color: #1976d2;
+    font-size: 28px;
+    margin-bottom: 30px;
+    font-weight: 600;
+  }
+}
+
+.pokemon-grid {
+  display: grid;
+  /* Use fixed column width to allow centering the whole grid */
+  grid-template-columns: repeat(auto-fit, minmax(260px, 260px));
+  gap: 20px;
+  justify-content: space-around; /* center the grid within the container */
+  justify-items: center; /* center items inside their grid cells */
+  margin-top: 20px;
+}
+
+.pokemon-card {
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 260px;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(25, 118, 210, 0.2);
+  }
+
+  mat-card-header {
+    background: linear-gradient(135deg, #f5f5f5 0%, #eeeeee 100%);
+    padding: 15px;
+    border-bottom: 1px solid #e0e0e0;
+  }
+
+  mat-card-title {
+    color: #1976d2;
+    font-size: 18px;
+    margin: 0;
+  }
+
+  mat-card-content {
+    padding: 20px;
+  }
+}
+
+.pokemon-image {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+  margin: 10px 0;
+  background: #f9f9f9;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.abilities {
+  margin-top: 15px;
+  text-align: left;
+  padding: 15px;
+  background: #f5f5f5;
+  border-radius: 8px;
+
+  strong {
+    display: block;
+    color: #333;
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 20px;
+    list-style: disc;
+  }
+
+  li {
+    margin: 5px 0;
+    color: #666;
+
+    .hidden {
+      color: #ff9800;
+      font-size: 0.85em;
+      font-weight: 600;
+      margin-left: 5px;
+    }
+  }
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  padding: 30px;
+}
+
+.no-pokemon {
+  text-align: center;
+  padding: 40px 20px;
+  color: #999;
+
+  p {
+    margin: 0;
+    font-size: 16px;
+  }
+}
+
+mat-spinner {
+  display: flex;
+  justify-content: center;
+}

@@ -1,0 +1,96 @@
+.pokemon-container {
+  margin: 20px 0;
+}
+
+.pokemon-grid {
+  display: block;
+  margin: 15px 0;
+  position: relative;
+}
+
+.list-wrapper {
+  /* make list take full width */
+  width: 100%;
+}
+
+.paginator-container {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-top: 12px;
+  column-gap: 1rem;
+}
+
+mat-list-item {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+  background: #fff;
+  margin-bottom: 8px;
+
+  &:hover {
+    background: #f0f0f0;
+    border-color: #1976d2;
+    box-shadow: 0 2px 4px rgba(25, 118, 210, 0.1);
+  }
+
+  mat-checkbox {
+    flex: 1;
+  }
+}
+
+.pokemon-item {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+  background: #fff;
+
+  &:hover {
+    background: #f0f0f0;
+    border-color: #1976d2;
+    box-shadow: 0 2px 4px rgba(25, 118, 210, 0.1);
+  }
+
+  input {
+    margin-right: 10px;
+    cursor: pointer;
+    accent-color: #1976d2;
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+  }
+
+  span {
+    flex: 1;
+    font-weight: 500;
+    color: #333;
+  }
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  padding: 30px;
+}
+
+.selection-info {
+  margin-top: 10px;
+  font-weight: 500;
+  color: #666;
+  text-align: center;
+
+  .error {
+    color: #f44336;
+    font-weight: 600;
+  }
+}

@@ -1,0 +1,35 @@
+<div class="pokemon-container">
+  <div *ngIf="loading" class="loading">
+    <mat-spinner diameter="40"></mat-spinner>
+  </div>
+
+  <div *ngIf="!loading" class="pokemon-grid">
+    <div class="list-wrapper">
+      <mat-list>
+        <mat-list-item *ngFor="let pokemon of pokemons">
+          <mat-checkbox
+            [checked]="selectedPokemons.includes(pokemon.name)"
+            (change)="togglePokemon(pokemon.name)"
+            [disabled]="!selectedPokemons.includes(pokemon.name) && selectedPokemons.length >= 6"
+          >
+            {{ pokemon.name | titlecase }}
+          </mat-checkbox>
+        </mat-list-item>
+      </mat-list>
+    </div>
+
+    <div class="paginator-container">
+      <p class="selection-info">
+        Seleccionados: {{ selectedPokemons.length }} / 6
+        <span *ngIf="selectedPokemons.length < 2" class="error"> (mínimo 2 requeridos)</span>
+      </p>
+      <mat-paginator
+        [length]="totalItems"
+        [pageSize]="pageSize"
+        [pageIndex]="pageIndex"
+        [pageSizeOptions]="[pageSize]"
+        (page)="onPage($event)">
+      </mat-paginator>
+    </div>
+  </div>
+</div>

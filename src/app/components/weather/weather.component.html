@@ -1,0 +1,48 @@
+<div class="weather-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Clima de Mañana</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content *ngIf="!loading">
+      <div *ngIf="weatherData && forecast">
+        <h3>{{ weatherData.city.name }}, {{ weatherData.city.country }}</h3>
+
+        <div class="weather-grid">
+          <div class="weather-item">
+            <strong>Temperatura Actual</strong>
+            <p class="temp">{{ (forecast.hourly && forecast.hourly.length) ? (forecast.hourly[0].main.temp + '°C') : 'N/A' }}</p>
+          </div>
+
+          <div class="weather-item">
+            <strong>Temperatura Mínima</strong>
+            <p class="temp">{{ forecast.temp_min }}°C</p>
+          </div>
+
+          <div class="weather-item">
+            <strong>Temperatura Máxima</strong>
+            <p class="temp">{{ forecast.temp_max }}°C</p>
+          </div>
+
+          <div class="weather-item">
+            <strong>Humedad Promedio</strong>
+            <p class="temp">{{ forecast.avg_humidity }}%</p>
+          </div>
+        </div>
+
+        <div class="weather-description">
+          <strong>Resumen del clima</strong>
+          <p>{{ forecast.weather | titlecase }}</p>
+        </div>
+      </div>
+
+      <div *ngIf="!weatherData" class="no-data">
+        <p>No hay datos de ubicación disponibles</p>
+      </div>
+    </mat-card-content>
+
+    <mat-card-content *ngIf="loading">
+      <mat-spinner diameter="40"></mat-spinner>
+    </mat-card-content>
+  </mat-card>
+</div>
